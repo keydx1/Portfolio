@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Carl monogram logo">
+  <title>Carl — anime-style monogram logo</title>
+
+  <!-- Badge: near-black, matching the portfolio palette -->
+  <rect x="0" y="0" width="1024" height="1024" rx="96" fill="#0a0a0a"/>
+
+  <!-- Monogram C: slanted 10deg, sharp tapered terminals -->
+  <g transform="matrix(1 0 -0.17633 1 90.28 0.00)">
+    <path d="M 790.16 399.62 A 300.00 300.00 0 1 0 790.16 624.38 L 681.61 617.98 A 200.00 200.00 0 1 1 681.61 406.02 Z" fill="#fafafa"/>
+  </g>
+</svg>

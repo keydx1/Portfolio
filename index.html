@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Carl Alcantara — minimalist monochromatic showcase of skills, certificates, achievements, and projects.">
+  <title>Carl Alcantara — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/cms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="cms-active">
+  <!-- Skip to content -->
+  <a class="skip-link" href="#hero">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-mark" aria-label="Carl Alcantara Home">
+        <img class="brand-logo brand-logo--light" src="assets/images/carl-logo-geometric-light.svg" alt="" width="34" height="34" aria-hidden="true">
+        <img class="brand-logo brand-logo--dark" src="assets/images/carl-logo-geometric.svg" alt="" width="34" height="34" aria-hidden="true">
+        <span class="brand-name" id="headerBrandName">Carl Alcantara</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link"><span class="nav-idx">01</span>About</a></li>
+          <li><a href="#skills" class="nav-link"><span class="nav-idx">02</span>Skills</a></li>
+          <li><a href="#certificates" class="nav-link"><span class="nav-idx">03</span>Certificates</a></li>
+          <li><a href="#achievements" class="nav-link"><span class="nav-idx">04</span>Achievements</a></li>
+          <li><a href="#projects" class="nav-link"><span class="nav-idx">05</span>Projects</a></li>
+          <li><a href="#resume" class="nav-link"><span class="nav-idx">06</span>Resume</a></li>
+          <li><a href="#contact" class="nav-link"><span class="nav-idx">07</span>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm theme-toggle-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="togglePreviewBtn" aria-pressed="false" title="Toggle between Edit Mode and Visitor Preview">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="togglePreviewLabel">Preview Mode</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="openStudioBtn" aria-label="Open Portfolio Manager">
+          Manage
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#hero" class="mobile-nav-link"><span>00</span>Home</a></li>
+          <li><a href="#about" class="mobile-nav-link"><span>01</span>About Me</a></li>
+          <li><a href="#skills" class="mobile-nav-link"><span>02</span>Skills</a></li>
+          <li><a href="#certificates" class="mobile-nav-link"><span>03</span>Certificates</a></li>
+          <li><a href="#achievements" class="mobile-nav-link"><span>04</span>Achievements</a></li>
+          <li><a href="#projects" class="mobile-nav-link"><span>05</span>Projects</a></li>
+          <li><a href="#resume" class="mobile-nav-link"><span>06</span>Resume</a></li>
+          <li><a href="#contact" class="mobile-nav-link"><span>07</span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- 00 / HERO SECTION -->
+    <section id="hero" class="section hero-section">
+      <div class="container">
+        <div class="hero-meta-bar">
+          <span class="mono-label">00 / PORTFOLIO INDEX</span>
+          <span class="mono-label" id="heroAvailability">AVAILABLE FOR OPPORTUNITIES</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-title" id="heroName">Carl Alcantara</h1>
+            <p class="hero-tagline" id="heroTagline">
+              Add your personal introduction or concise professional tagline here. Use Edit Mode or the Portfolio Manager to customize every detail.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-primary">View My Work</a>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+              <button type="button" class="btn btn-ghost cms-only" data-edit-section="profile">Edit Hero Info</button>
+            </div>
+
+            <div class="hero-metrics" id="heroMetrics">
+              <div class="metric-cell">
+                <span class="metric-num" id="metricSkills">00</span>
+                <span class="metric-label">Skills</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-num" id="metricCertificates">00</span>
+                <span class="metric-label">Certificates</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-num" id="metricAchievements">00</span>
+                <span class="metric-label">Achievements</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-num" id="metricProjects">00</span>
+                <span class="metric-label">Projects</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-portrait-col">
+            <div class="portrait-frame">
+              <div class="portrait-img-wrap">
+                <img id="heroProfileImg" src="assets/images/portrait.jpg" alt="Profile portrait of Carl Alcantara">
+              </div>
+            </div>
+
+            <ul class="hero-socials" id="heroSocials" aria-label="Social profiles"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ABOUT ME SECTION -->
+    <section id="about" class="section section-ruled">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">01</span>
+            <div>
+              <p class="mono-label">PERSONAL DOSSIER</p>
+              <h2 class="section-title">About Me</h2>
+            </div>
+          </div>
+          <div class="section-actions cms-only">
+            <button type="button" class="btn btn-secondary btn-sm" data-edit-section="about">Edit About Me</button>
+          </div>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-narrative-col">
+            <div class="about-narrative-block">
+              <h3 class="subsection-kicker">Introduction</h3>
+              <p class="about-intro-text" id="aboutIntro"></p>
+            </div>
+          </div>
+
+          <div class="about-matrix">
+            <article class="about-cell">
+              <span class="mono-label">01.A — BACKGROUND</span>
+              <p id="aboutBackground"></p>
+            </article>
+            <article class="about-cell">
+              <span class="mono-label">01.B — INTERESTS</span>
+              <p id="aboutInterests"></p>
+            </article>
+            <article class="about-cell">
+              <span class="mono-label">01.C — GOALS</span>
+              <p id="aboutGoals"></p>
+            </article>
+            <article class="about-cell">
+              <span class="mono-label">01.D — PROFESSIONAL OBJECTIVES</span>
+              <p id="aboutObjectives"></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / SKILLS SECTION -->
+    <section id="skills" class="section section-ruled">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">02</span>
+            <div>
+              <p class="mono-label">CAPABILITIES &amp; STACK</p>
+              <h2 class="section-title">Skills</h2>
+            </div>
+          </div>
+          <div class="section-actions cms-only">
+            <button type="button" class="btn btn-primary btn-sm" id="addSkillBtn">+ Add Skill</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="skillFilterBar" role="tablist" aria-label="Skill category filter">
+          <button type="button" class="filter-tab is-active" data-category="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-category="Technical Skills" role="tab" aria-selected="false">Technical Skills</button>
+          <button type="button" class="filter-tab" data-category="Programming Languages" role="tab" aria-selected="false">Programming Languages</button>
+          <button type="button" class="filter-tab" data-category="Frameworks" role="tab" aria-selected="false">Frameworks</button>
+          <button type="button" class="filter-tab" data-category="Tools" role="tab" aria-selected="false">Tools</button>
+          <button type="button" class="filter-tab" data-category="Soft Skills" role="tab" aria-selected="false">Soft Skills</button>
+        </div>
+
+        <div id="skillsContainer" class="skills-board" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 03 / CERTIFICATES SECTION -->
+    <section id="certificates" class="section section-ruled">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">03</span>
+            <div>
+              <p class="mono-label">VERIFIED CREDENTIALS</p>
+              <h2 class="section-title">Certificates</h2>
+            </div>
+          </div>
+          <div class="section-actions cms-only">
+            <button type="button" class="btn btn-primary btn-sm" id="addCertificateBtn">+ Add Certificate</button>
+          </div>
+        </div>
+
+        <div id="certificatesContainer" class="certificates-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 04 / ACHIEVEMENTS SECTION -->
+    <section id="achievements" class="section section-ruled">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">04</span>
+            <div>
+              <p class="mono-label">CHRONOLOGICAL RECORD</p>
+              <h2 class="section-title">Achievements</h2>
+            </div>
+          </div>
+          <div class="section-actions cms-only">
+            <button type="button" class="btn btn-primary btn-sm" id="addAchievementBtn">+ Add Achievement</button>
+          </div>
+        </div>
+
+        <div id="achievementsContainer" class="timeline-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 05 / PROJECTS SECTION -->
+    <section id="projects" class="section section-ruled">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">05</span>
+            <div>
+              <p class="mono-label">SELECTED WORKS</p>
+              <h2 class="section-title">Projects</h2>
+            </div>
+          </div>
+          <div class="section-actions cms-only">
+            <button type="button" class="btn btn-primary btn-sm" id="addProjectBtn">+ Add Project</button>
+          </div>
+        </div>
+
+        <div id="projectsContainer" class="projects-showcase" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 06 / RESUME SECTION -->
+    <section id="resume" class="section section-ruled section-resume">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">06</span>
+            <div>
+              <p class="mono-label">CURRICULUM VITAE</p>
+              <h2 class="section-title">Resume</h2>
+            </div>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="printResumeBtn" title="Print this resume or save it as a PDF">
+              Download / Print PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="resume-sheet" id="resumeSheet" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 07 / CONTACT SECTION -->
+    <section id="contact" class="section section-ruled section-contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">07</span>
+            <div>
+              <p class="mono-label">DIRECT CORRESPONDENCE</p>
+              <h2 class="section-title">Contact</h2>
+            </div>
+          </div>
+          <div class="section-actions cms-only">
+            <button type="button" class="btn btn-secondary btn-sm" data-edit-section="contact">Edit Contact Info</button>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-col">
+            <p class="contact-lead" id="contactHeadline">
+              Have a project, collaboration, or opportunity in mind? Send a message directly using the form or reach out through the channels below.
+            </p>
+
+            <div class="contact-detail-block">
+              <span class="mono-label">EMAIL ADDRESS</span>
+              <div id="contactEmailWrap" class="contact-email-display"></div>
+            </div>
+
+            <div class="contact-detail-block">
+              <span class="mono-label">SOCIAL &amp; LINKS</span>
+              <ul id="socialLinksList" class="social-links-list"></ul>
+            </div>
+          </div>
+
+          <div class="contact-form-col">
+            <form id="contactForm" class="editorial-form" novalidate>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="contactSenderName">Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="contactSenderName" name="name" placeholder="Your full name" required maxlength="100">
+                  <span class="field-error" id="errContactName"></span>
+                </div>
+                <div class="field-group">
+                  <label for="contactSenderEmail">Email <span aria-hidden="true">*</span></label>
+                  <input type="email" id="contactSenderEmail" name="email" placeholder="you@example.com" required maxlength="150">
+                  <span class="field-error" id="errContactEmail"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="contactSubject">Subject <span aria-hidden="true">*</span></label>
+                <input type="text" id="contactSubject" name="subject" placeholder="Reason for reaching out" required maxlength="160">
+                <span class="field-error" id="errContactSubject"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="contactMessage">Message <span aria-hidden="true">*</span></label>
+                <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message here..." required maxlength="2500"></textarea>
+                <span class="field-error" id="errContactMessage"></span>
+              </div>
+
+              <div class="form-footer-row">
+                <button type="submit" class="btn btn-primary">Send Message</button>
+                <span class="mono-label" id="contactFormHint">Saved locally &amp; ready for mail client</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img class="brand-logo brand-logo--light" src="assets/images/carl-logo-geometric-light.svg" alt="" width="34" height="34" aria-hidden="true">
+        <img class="brand-logo brand-logo--dark" src="assets/images/carl-logo-geometric.svg" alt="" width="34" height="34" aria-hidden="true">
+        <div>
+          <p class="footer-name" id="footerOwnerName">Carl Ivan Alcantara</p>
+          <p class="footer-copy">&copy; <span id="footerYear"></span> Carl Alcantara. All rights reserved.</p>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#hero" class="btn btn-ghost btn-xs" aria-label="Back to top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- PORTFOLIO MANAGER DRAWER (STUDIO) -->
+  <div class="drawer-backdrop" id="studioBackdrop" hidden></div>
+  <aside class="studio-drawer" id="studioDrawer" role="dialog" aria-modal="true" aria-labelledby="studioTitle" hidden>
+    <div class="studio-header">
+      <div>
+        <span class="mono-label">CONTENT MANAGEMENT</span>
+        <h2 id="studioTitle">Portfolio Manager</h2>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeStudioBtn" aria-label="Close Portfolio Manager">&times;</button>
+    </div>
+
+    <div class="studio-tabs" role="tablist">
+      <button type="button" class="studio-tab is-active" data-studio-tab="profile">Profile &amp; About</button>
+      <button type="button" class="studio-tab" data-studio-tab="contact">Contact &amp; Social</button>
+      <button type="button" class="studio-tab" data-studio-tab="inbox">Messages (<span id="inboxCountBadge">0</span>)</button>
+      <button type="button" class="studio-tab" data-studio-tab="data">Backup &amp; Data</button>
+    </div>
+
+    <div class="studio-body" id="studioBody">
+      <!-- Dynamic tab content rendered by cms.js -->
+    </div>
+  </aside>
+
+  <!-- REUSABLE CRUD MODAL -->
+  <div class="modal-backdrop" id="crudModalBackdrop" hidden>
+    <div class="modal-dialog" id="crudModal" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label" id="crudModalKicker">MANAGE ITEM</span>
+          <h3 id="crudModalTitle">Modal Title</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeCrudModalBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="crudModalBody"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX PREVIEW MODAL -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightboxBackdrop" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-header">
+        <div>
+          <span class="mono-label" id="lightboxMeta">PREVIEW</span>
+          <h3 id="lightboxTitle">Image Preview</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeLightboxBtn" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" alt="Preview image" hidden>
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirmBackdrop" hidden>
+    <div class="modal-dialog modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label">CONFIRM ACTION</span>
+          <h3 id="confirmTitle">Delete Item</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeConfirmBtn" aria-label="Cancel">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-text"></p>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="confirmProceedBtn">Delete Permanently</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION REGION -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/cms.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
