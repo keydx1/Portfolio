@@ -104,11 +104,6 @@
   transform-origin: left;
 }
 
-.nav-idx {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--color-mid-grey);
-}
 
 .header-actions {
   display: flex;
@@ -143,9 +138,17 @@
   transform: translateY(-3.75px) rotate(-45deg);
 }
 
+/* Overlay panel: opening the menu must not move or resize the page */
 .mobile-nav {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  z-index: 890;
   border-top: var(--border-hairline);
+  border-bottom: var(--border-hairline);
   background-color: var(--color-white);
+  box-shadow: var(--shadow-md);
   padding: 1rem var(--gutter) 1.5rem;
 }
 
@@ -164,11 +167,6 @@
   font-weight: 500;
 }
 
-.mobile-nav-link span {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-mid-grey);
-}
 
 /* --------------------------------------------------------------------------
    00 / HERO SECTION
