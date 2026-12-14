@@ -55,16 +55,26 @@
     const rect = triggerEl.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
+
+    // Measure against the full viewport so the circle always covers every
+    // corner, including on tablets and in landscape.
+    const viewWidth = window.innerWidth || document.documentElement.clientWidth;
+    const viewHeight = window.innerHeight || document.documentElement.clientHeight;
+    const endRadius = Math.ceil(
+      Math.hypot(
+        Math.max(x, viewWidth - x),
+        Math.max(y, viewHeight - y)
+      ) + 2
     );
 
-    // Snapshots and clip-path are expensive on phones, so touch/small screens
-    // use the compositor-only transform circle instead.
-    const useCompositorReveal = window.matchMedia("(max-width: 640px), (pointer: coarse)").matches;
+    // Phones and tablets run for about 2 seconds so the expansion is easy to
+    // follow. Desktops keep a shorter run.
+    const isMobileLayout = window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches;
+    const revealDuration = isMobileLayout ? 2000 : 1200;
 
-    if (!useCompositorReveal && typeof document.startViewTransition === "function") {
+    // Phones (Chrome/Android) and iPads/iPhones (Safari 18+) support View
+    // Transitions, so they get the true page reveal, not a flat wipe.
+    if (typeof document.startViewTransition === "function") {
       isThemeAnimating = true;
       document.documentElement.classList.add("theme-transitioning");
       try {
@@ -80,12 +90,15 @@
             ]
           },
           {
-            duration: 1500,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: revealDuration,
+            // An ease-in-out curve spreads the growth over the whole run. A
+            // fast-out curve covers the screen early and then stands still.
+            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
             pseudoElement: "::view-transition-new(root)"
           }
         );
-        await Promise.all([anim.finished, transition.finished]);
+        await anim.finished;
+        await transition.finished;
       } catch (_) {
         applyTheme(nextTheme);
       } finally {
@@ -95,7 +108,7 @@
       return;
     }
 
-    // GPU transform-composited circular expansion fallback
+    // GPU transform-composited circular expansion fallback (older browsers)
     isThemeAnimating = true;
     document.documentElement.classList.add("theme-transitioning");
     const diameter = Math.ceil(endRadius * 2) + 2;
@@ -116,9 +129,9 @@
         ]
       },
       {
-        // 1360ms expansion + 140ms fade = 1.5s total on touch/small screens
-        duration: 1360,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        // Expansion plus a short fade, so the total run matches revealDuration.
+        duration: Math.max(revealDuration - 120, 300),
+        easing: "cubic-bezier(0.65, 0, 0.35, 1)",
         fill: "forwards"
       }
     );
@@ -128,7 +141,7 @@
       applyTheme(nextTheme);
       const fadeAnim = layer.animate(
         { opacity: [1, 0] },
-        { duration: 140, easing: "ease-out", fill: "forwards" }
+        { duration: 120, easing: "ease-out", fill: "forwards" }
       );
       await fadeAnim.finished;
     } finally {

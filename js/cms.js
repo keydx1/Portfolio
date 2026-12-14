@@ -1083,7 +1083,7 @@
           <div class="empty-state-box">
             <span class="mono-label">INBOX</span>
             <h3>No messages received yet</h3>
-            <p>Submissions from the Contact form are saved locally here so you can review them anytime.</p>
+            <p>Submissions from the Contact form are emailed to your Gmail inbox and saved locally here so you can review them anytime.</p>
           </div>
         `;
         return;
@@ -1224,6 +1224,53 @@
   /* ------------------------------------------------------------------------
      CONTACT FORM SUBMISSION
      ------------------------------------------------------------------------ */
+
+  // Sends one message to the Gmail inbox through Web3Forms. The access key is
+  // public by design, so it is safe in client-side code.
+  async function deliverContactMessage({ name, email, subject, message }) {
+    const accessKey = String(CONFIG.CONTACT_ACCESS_KEY || "").trim();
+    if (!accessKey || !CONFIG.CONTACT_ENDPOINT) {
+      return { sent: false, reason: "not-configured" };
+    }
+
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
+    try {
+      const res = await fetch(CONFIG.CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio message: ${subject}`,
+          from_name: "Portfolio Contact Form",
+          name,
+          email,
+          replyto: email,
+          message
+        }),
+        signal: controller ? controller.signal : undefined
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) return { sent: true };
+      return { sent: false, reason: data.message || `HTTP ${res.status}` };
+    } catch (err) {
+      const reason = err && err.name === "AbortError" ? "Request timed out." : String(err && err.message);
+      return { sent: false, reason };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  // Backup path: open the visitor's mail app with the message already filled in.
+  function openMailFallback({ subject, message, name, email }) {
+    const to = String(CONFIG.CONTACT_INBOX || "").trim();
+    if (!to) return;
+    const body = `${message}\n\n—\nFrom: ${name}\nEmail: ${email}`;
+    const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = href;
+  }
+
   function bindContactForm() {
     const form = document.getElementById("contactForm");
     if (!form) return;
@@ -1271,14 +1318,42 @@
         createdAt: new Date().toISOString()
       };
 
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const buttonLabel = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
+      const delivery = await deliverContactMessage(payload);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = buttonLabel;
+      }
+
       const savedOk = await commitState((draft) => {
         draft.messages = draft.messages || [];
         draft.messages.unshift(payload);
-      }, "Message sent.");
+      }, null);
 
       if (savedOk) {
         form.reset();
       }
+
+      if (delivery.sent) {
+        showToast("Message sent to " + CONFIG.CONTACT_INBOX + ".", "success", "Message Sent");
+        return;
+      }
+
+      if (delivery.reason === "not-configured") {
+        openMailFallback(payload);
+        showToast("Email delivery is not set up yet. Your mail app opened instead.", "error", "Delivery Not Set Up");
+        return;
+      }
+
+      openMailFallback(payload);
+      showToast("Could not send right now. Your mail app opened as a backup.", "error", "Send Failed");
     });
   }
 

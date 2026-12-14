@@ -12,6 +12,14 @@ window.CarlPortfolio.CONFIG = {
   IDB_RECORD_KEY: "main_state",
   IDB_VERSION: 1,
   MAX_IMAGE_SIZE_BYTES: 5 * 1024 * 1024, // 5 MB
+
+  // Contact form delivery: every submission is emailed to CONTACT_INBOX.
+  // Web3Forms sends the message to the mailbox that owns the access key, so
+  // the key must be created with CONTACT_INBOX. The key is public by design;
+  // it only lets a visitor send mail to you. Get it at https://web3forms.com
+  CONTACT_ENDPOINT: "https://api.web3forms.com/submit",
+  CONTACT_ACCESS_KEY: "",
+  CONTACT_INBOX: "carlalcantara22sh@gmail.com",
   ALLOWED_IMAGE_TYPES: ["image/jpeg", "image/png", "image/webp", "image/gif"],
   DEFAULT_PORTRAIT_PATH: "assets/images/portrait.jpg",
   SKILL_CATEGORIES: [
@@ -106,7 +114,7 @@ window.CarlPortfolio.createDefaultState = function createDefaultState() {
     ],
     resume: null,
     contact: {
-      email: "",
+      email: "carlalcantara22sh@gmail.com",
       headline:
         "Have a question, project idea, or opportunity to discuss? Send a direct message using the form or connect via the links below.",
       // Default social links shown in the Contact section.
