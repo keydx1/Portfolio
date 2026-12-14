@@ -87,7 +87,7 @@
             </p>
 
             <div class="hero-cta-row">
-              <a href="#projects" class="btn btn-primary">View My Work</a>
+              <a href="#projects" class="btn btn-primary">RSVP to an Event</a>
               <a href="#contact" class="btn btn-secondary">Contact Me</a>
             </div>
 
@@ -266,6 +266,81 @@
       </div>
     </section>
 
+    <!-- 06 / RSVP & ATTENDANCE SECTION -->
+    <section id="rsvp" class="section section-ruled section-rsvp">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">06</span>
+            <div>
+              <p class="mono-label">GUEST CONFIRMATION &amp; ATTENDANCE</p>
+              <h2 class="section-title">RSVP &amp; Attendance</h2>
+            </div>
+          </div>
+          <div class="section-actions">
+            <span class="mono-label" id="rsvpStatus">NO EVENT OPEN</span>
+          </div>
+        </div>
+
+        <div class="rsvp-layout">
+          <div class="rsvp-event-card" id="rsvpEventCard">
+            <div class="rsvp-hero">
+              <span class="mono-label" id="rsvpKicker">EVENT INVITATION</span>
+              <h3 class="rsvp-event-title" id="rsvpEventTitle">No event selected</h3>
+              <p class="rsvp-event-desc" id="rsvpEventDescription">Open the organizer panel to load an event invitation and start collecting guest responses.</p>
+            </div>
+            <dl class="rsvp-meta" id="rsvpMeta">
+              <div><dt>Date</dt><dd id="rsvpDate">&mdash;</dd></div>
+              <div><dt>Time</dt><dd id="rsvpTime">&mdash;</dd></div>
+              <div><dt>Venue</dt><dd id="rsvpVenue">&mdash;</dd></div>
+              <div><dt>Seats</dt><dd id="rsvpSeats">&mdash;</dd></div>
+            </dl>
+            <p class="rsvp-hint" id="rsvpHint">Guest forms only collect a name and an answer. They never ask for an email address.</p>
+            <div class="modal-footer-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="rsvpOpenManager">Manage Events &amp; Responses</button>
+            </div>
+          </div>
+
+          <div class="rsvp-rsvp-card">
+            <span class="mono-label">YOUR RESPONSE</span>
+            <form id="rsvpForm" class="editorial-form" novalidate hidden>
+              <div class="field-group">
+                <label for="rsvpGuestName">Your Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="rsvpGuestName" name="guestName" placeholder="Full name shown to the organizer" required maxlength="100" autocomplete="name">
+                <span class="field-error" id="errRsvpGuestName"></span>
+              </div>
+              <div class="field-group">
+                <label for="rsvpGuestParty">Party Size <span aria-hidden="true">(optional)</span></label>
+                <input type="number" id="rsvpGuestParty" name="partySize" min="1" max="20" value="1">
+                <span class="field-error" id="errRsvpGuestParty"></span>
+              </div>
+              <div class="field-group">
+                <label for="rsvpGuestNote">Message for the Organizer <span aria-hidden="true">(optional)</span></label>
+                <textarea id="rsvpGuestNote" name="note" rows="4" maxlength="500" placeholder="Anything we should know before the event?"></textarea>
+                <span class="field-error" id="errRsvpGuestNote"></span>
+              </div>
+              <fieldset class="rsvp-answer-group" id="rsvpAnswerGroup">
+                <legend>Will you come? <span aria-hidden="true">*</span></legend>
+                <label class="rsvp-option"><input type="radio" name="response" value="yes"><span>Yes, I will attend</span></label>
+                <label class="rsvp-option"><input type="radio" name="response" value="maybe"><span>Maybe / not sure</span></label>
+                <label class="rsvp-option"><input type="radio" name="response" value="no"><span>Sorry, I cannot come</span></label>
+              </fieldset>
+              <span class="field-error" id="errRsvpResponse"></span>
+              <div class="modal-footer-actions">
+                <button type="submit" class="btn btn-primary">Send My RSVP</button>
+              </div>
+            </form>
+            <div id="rsvpSuccess" class="rsvp-success" hidden>
+              <span class="mono-label">CONFIRMED</span>
+              <h3 id="rsvpSuccessTitle">Thank you. Your response is recorded.</h3>
+              <p id="rsvpSuccessText"></p>
+              <button type="button" class="btn btn-secondary btn-sm" id="rsvpAnotherBtn">Send Another Response</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 07 / CONTACT SECTION -->
     <section id="contact" class="section section-ruled section-contact">
       <div class="container">
@@ -370,6 +445,7 @@
       <button type="button" class="studio-tab" data-studio-tab="skills" role="tab">Skills</button>
       <button type="button" class="studio-tab" data-studio-tab="projects" role="tab">Projects</button>
       <button type="button" class="studio-tab" data-studio-tab="inbox" role="tab">Messages</button>
+      <button type="button" class="studio-tab" data-studio-tab="events" role="tab">Events &amp; RSVP</button>
       <button type="button" class="studio-tab" data-studio-tab="resume" role="tab">Resume</button>
       <button type="button" class="studio-tab" data-studio-tab="data" role="tab">Data</button>
     </div>

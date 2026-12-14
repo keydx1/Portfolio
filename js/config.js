@@ -107,7 +107,7 @@ window.CarlPortfolio.createDefaultState = function createDefaultState() {
         id: "project_petcareplus_rsvp",
         title: "RSVP Event",
         description:
-          "Event invitation, RSVP, and attendance management system for PetCarePlus. Guests confirm their attendance online, and the organizer tracks all responses in one place.",
+          "Event invitation, RSVP, and attendance management system for all Events. Guests confirm their attendance online, and the organizer tracks all responses in one place.",
         technologies: [],
         githubUrl: "",
         demoUrl: "https://rsvp.petcareplus.tech/",
