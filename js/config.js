@@ -55,7 +55,7 @@ window.CarlPortfolio.createDefaultState = function createDefaultState() {
       interests:
         "I am interested in web development, UI/UX design, cybersecurity, and computer networking. I enjoy turning ideas into clean interfaces and learning how systems stay secure.",
       goals:
-        "My goal is to grow into a full-stack developer and earn certifications that support my progress. I want to build projects that solve real problems and are easy for people to use.",
+        "My goal is to grow into a full-stack developer, earn a lot of money, and achieve financial success. I want to build projects that solve real-world problems and provide people with a smooth and user-friendly experience.",
       objectives:
         "I aim to join a team where I can build responsive web applications, strengthen my technical and soft skills, and deliver reliable work. I also want to contribute to projects with a clear, positive impact."
     },
