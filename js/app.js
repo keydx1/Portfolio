@@ -18,10 +18,6 @@
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
-  function isMobileViewport() {
-    return window.matchMedia("(max-width: 640px)").matches;
-  }
-
   function applyTheme(theme) {
     const isDark = theme === "dark";
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
@@ -47,7 +43,7 @@
   }
 
   async function toggleThemeWithExpansion(triggerEl) {
-    if (isThemeAnimating || isMobileViewport()) return;
+    if (isThemeAnimating) return;
     const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -64,7 +60,11 @@
       Math.max(y, window.innerHeight - y)
     );
 
-    if (typeof document.startViewTransition === "function") {
+    // Snapshots and clip-path are expensive on phones, so touch/small screens
+    // use the compositor-only transform circle instead.
+    const useCompositorReveal = window.matchMedia("(max-width: 640px), (pointer: coarse)").matches;
+
+    if (!useCompositorReveal && typeof document.startViewTransition === "function") {
       isThemeAnimating = true;
       document.documentElement.classList.add("theme-transitioning");
       try {
@@ -80,8 +80,8 @@
             ]
           },
           {
-            duration: 1000,
-            easing: "cubic-bezier(0.25, 0.8, 0.25, 1)",
+            duration: 750,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             pseudoElement: "::view-transition-new(root)"
           }
         );
@@ -98,7 +98,7 @@
     // GPU transform-composited circular expansion fallback
     isThemeAnimating = true;
     document.documentElement.classList.add("theme-transitioning");
-    const diameter = Math.ceil(endRadius * 2);
+    const diameter = Math.ceil(endRadius * 2) + 2;
     const layer = document.createElement("div");
     layer.className = "theme-expansion-layer";
     layer.style.left = `${x}px`;
@@ -111,13 +111,13 @@
     const expandAnim = layer.animate(
       {
         transform: [
-          "translate(-50%, -50%) scale(0) translateZ(0)",
-          "translate(-50%, -50%) scale(1) translateZ(0)"
+          "translate3d(-50%, -50%, 0) scale3d(0.001, 0.001, 1)",
+          "translate3d(-50%, -50%, 0) scale3d(1, 1, 1)"
         ]
       },
       {
-        duration: 1000,
-        easing: "cubic-bezier(0.25, 0.8, 0.25, 1)",
+        duration: 750,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "forwards"
       }
     );
@@ -127,7 +127,7 @@
       applyTheme(nextTheme);
       const fadeAnim = layer.animate(
         { opacity: [1, 0] },
-        { duration: 160, easing: "ease-out", fill: "forwards" }
+        { duration: 140, easing: "ease-out", fill: "forwards" }
       );
       await fadeAnim.finished;
     } finally {
