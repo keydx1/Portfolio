@@ -18,6 +18,10 @@
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
+  function isMobileViewport() {
+    return window.matchMedia("(max-width: 640px)").matches;
+  }
+
   function applyTheme(theme) {
     const isDark = theme === "dark";
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
@@ -43,7 +47,7 @@
   }
 
   async function toggleThemeWithExpansion(triggerEl) {
-    if (isThemeAnimating) return;
+    if (isThemeAnimating || isMobileViewport()) return;
     const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
