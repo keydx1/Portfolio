@@ -227,7 +227,21 @@ html.theme-transitioning *::after {
   transition: none !important;
 }
 
-html.theme-transitioning .site-header {
+/* Color-only theme fade (used when the browser has no View Transitions).
+   Only the palette tokens animate, so the work stays on one element. No layer
+   covers the page, so every design and layout stays visible. */
+html.theme-crossfade {
+  transition-property: --color-black, --color-white, --color-off-white, --color-dark-grey, --color-charcoal,
+    --color-grey, --color-mid-grey, --color-light-grey, --color-surface-grey, --bg-header, --border-subtle-color,
+    --border-dashed-color, --border-upload-color, --footer-bg, --footer-fg, --footer-link, --footer-border,
+    --backdrop-overlay, --lightbox-overlay, --lightbox-stage-bg !important;
+  transition-duration: var(--theme-fade-ms, 1500ms) !important;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1) !important;
+}
+
+/* The header is 94% opaque, so dropping the blur for the fade keeps the same
+   look and removes a costly full-width blur pass on every frame. */
+html.theme-crossfade .site-header {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -252,16 +266,6 @@ html.theme-transitioning .site-header {
 ::view-transition-new(root) {
   z-index: 9999;
   will-change: clip-path;
-}
-
-.theme-expansion-layer {
-  position: fixed;
-  border-radius: 50%;
-  z-index: 9999;
-  pointer-events: none;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  transform: translate(-50%, -50%) scale(0) translateZ(0);
 }
 
 .btn-secondary {

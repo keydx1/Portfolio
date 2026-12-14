@@ -1367,7 +1367,6 @@
     // Studio Drawer triggers
     document.getElementById("openStudioBtn")?.addEventListener("click", () => openStudioDrawer("resume"));
     document.getElementById("manageSkillsBtn")?.addEventListener("click", () => openStudioDrawer("skills"));
-    document.getElementById("manageMessagesBtn")?.addEventListener("click", () => openStudioDrawer("inbox"));
     document.getElementById("closeStudioBtn")?.addEventListener("click", closeStudioDrawer);
     document.getElementById("studioBackdrop")?.addEventListener("click", closeStudioDrawer);
 

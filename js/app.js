@@ -42,47 +42,25 @@
     }
   }
 
-  // The circle grows from the button. This is the shared fallback for browsers
-  // without View Transitions, and for any View Transition that fails.
-  function runLayerExpansion(x, y, endRadius, nextTheme, durationMs) {
-    const diameter = Math.ceil(endRadius * 2) + 2;
-    const layer = document.createElement("div");
-    layer.className = "theme-expansion-layer";
-    layer.style.left = `${x}px`;
-    layer.style.top = `${y}px`;
-    layer.style.width = `${diameter}px`;
-    layer.style.height = `${diameter}px`;
-    layer.style.backgroundColor = nextTheme === "dark" ? "#0c0c0c" : "#ffffff";
-    document.body.appendChild(layer);
+  // Shared timing for every theme swap.
+  const THEME_ANIM_MS = 1500;
 
-    // Start at a small but visible size, so the first frame already shows a
-    // tiny circle at the button instead of nothing at all.
-    const expandAnim = layer.animate(
-      {
-        transform: [
-          "translate3d(-50%, -50%, 0) scale3d(0.06, 0.06, 1)",
-          "translate3d(-50%, -50%, 0) scale3d(1, 1, 1)"
-        ],
-        opacity: [0.97, 1]
-      },
-      {
-        duration: Math.max(durationMs - 120, 300),
-        easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-        fill: "forwards"
-      }
-    );
+  // Fallback for browsers without View Transitions. The theme swaps at once and
+  // every color fades over the same 1.5 s. No layer covers the page, so all
+  // designs, images, and layouts stay visible the whole time.
+  function runThemeCrossfade(nextTheme, durationMs) {
+    const root = document.documentElement;
+    root.style.setProperty("--theme-fade-ms", `${durationMs}ms`);
+    root.classList.add("theme-crossfade");
+    applyTheme(nextTheme);
 
-    return expandAnim.finished
-      .catch(() => {})
-      .then(() => {
-        applyTheme(nextTheme);
-        const fadeAnim = layer.animate(
-          { opacity: [1, 0] },
-          { duration: 120, easing: "ease-out", fill: "forwards" }
-        );
-        return fadeAnim.finished.catch(() => {});
-      })
-      .then(() => layer.remove());
+    return new Promise((resolve) => {
+      window.setTimeout(() => {
+        root.classList.remove("theme-crossfade");
+        root.style.removeProperty("--theme-fade-ms");
+        resolve();
+      }, durationMs + 60);
+    });
   }
 
   async function toggleThemeWithExpansion(triggerEl) {
@@ -109,26 +87,23 @@
       endRadius = Math.ceil(Math.hypot(viewWidth, viewHeight));
     }
 
-    const isMobileLayout = window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches;
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Phones and tablets run for about 2 seconds so the expansion is easy to
-    // follow. Desktops keep a shorter run. With "reduce motion" on, the circle
-    // still shows, but it runs much faster.
-    const revealDuration = reducedMotion ? 700 : isMobileLayout ? 2000 : 1200;
+    // One timing for phones, tablets, and desktops.
+    const revealDuration = reducedMotion ? 400 : THEME_ANIM_MS;
     const startViewTransition =
       typeof document.startViewTransition === "function" ? document.startViewTransition.bind(document) : null;
-    const canUseViewTransition = Boolean(startViewTransition) && !reducedMotion;
 
     isThemeAnimating = true;
     document.documentElement.classList.add("theme-transitioning");
 
     try {
-      // Phones (Chrome/Android) and iPads/iPhones (Safari 18+) support View
-      // Transitions, so they get the true page reveal, not a flat wipe.
-      if (canUseViewTransition) {
+      if (startViewTransition && !reducedMotion) {
         let themeApplied = false;
         try {
+          // The browser keeps a copy of the old page in place. The new page is
+          // revealed through a growing circle on top, so the design, images,
+          // and layout stay visible at every frame.
           const transition = startViewTransition(() => {
             themeApplied = true;
             applyTheme(nextTheme);
@@ -143,8 +118,6 @@
             },
             {
               duration: revealDuration,
-              // An ease-in-out curve spreads the growth over the whole run. A
-              // fast-out curve covers the screen early and then stands still.
               easing: "cubic-bezier(0.65, 0, 0.35, 1)",
               pseudoElement: "::view-transition-new(root)"
             }
@@ -153,9 +126,8 @@
           await transition.finished;
           return;
         } catch (_) {
-          // A failed View Transition must not skip the animation. If the theme
-          // is already swapped there is nothing left to reveal, so only fall
-          // back when the swap did not happen.
+          // A failed View Transition must not hide anything. When the theme is
+          // already swapped, the swap is complete, so stop here.
           if (themeApplied) {
             if (getCurrentTheme() !== nextTheme) applyTheme(nextTheme);
             return;
@@ -163,11 +135,12 @@
         }
       }
 
-      // GPU transform-composited circular expansion (older browsers, or when
-      // View Transitions are off).
-      await runLayerExpansion(x, y, endRadius, nextTheme, revealDuration);
+      // Color cross-fade: nothing covers the page, so nothing disappears.
+      document.documentElement.classList.remove("theme-transitioning");
+      await runThemeCrossfade(nextTheme, revealDuration);
     } finally {
       document.documentElement.classList.remove("theme-transitioning");
+      document.documentElement.classList.remove("theme-crossfade");
       isThemeAnimating = false;
     }
   }

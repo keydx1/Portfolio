@@ -3,6 +3,29 @@
    Only Black, White, Dark Grey, Grey, and Light Grey
    ========================================================================== */
 
+/* Register the palette tokens so the no-Animation-API theme fade can
+   interpolate them in one pass, without a transition on every element. */
+@property --color-black { syntax: "<color>"; inherits: true; initial-value: #0a0a0a; }
+@property --color-white { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --color-off-white { syntax: "<color>"; inherits: true; initial-value: #fafafa; }
+@property --color-dark-grey { syntax: "<color>"; inherits: true; initial-value: #222222; }
+@property --color-charcoal { syntax: "<color>"; inherits: true; initial-value: #333333; }
+@property --color-grey { syntax: "<color>"; inherits: true; initial-value: #666666; }
+@property --color-mid-grey { syntax: "<color>"; inherits: true; initial-value: #999999; }
+@property --color-light-grey { syntax: "<color>"; inherits: true; initial-value: #e5e5e5; }
+@property --color-surface-grey { syntax: "<color>"; inherits: true; initial-value: #f4f4f4; }
+@property --bg-header { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.94); }
+@property --border-subtle-color { syntax: "<color>"; inherits: true; initial-value: #d4d4d4; }
+@property --border-dashed-color { syntax: "<color>"; inherits: true; initial-value: #cccccc; }
+@property --border-upload-color { syntax: "<color>"; inherits: true; initial-value: #bdbdbd; }
+@property --footer-bg { syntax: "<color>"; inherits: true; initial-value: #0a0a0a; }
+@property --footer-fg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --footer-link { syntax: "<color>"; inherits: true; initial-value: #cccccc; }
+@property --footer-border { syntax: "<color>"; inherits: true; initial-value: #333333; }
+@property --backdrop-overlay { syntax: "<color>"; inherits: true; initial-value: rgba(10, 10, 10, 0.62); }
+@property --lightbox-overlay { syntax: "<color>"; inherits: true; initial-value: rgba(10, 10, 10, 0.85); }
+@property --lightbox-stage-bg { syntax: "<color>"; inherits: true; initial-value: #141414; }
+
 :root {
   /* Light Theme Monochromatic Palette */
   --color-black: #0a0a0a;
