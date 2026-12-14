@@ -87,6 +87,8 @@ window.CarlPortfolio.createDefaultState = function createDefaultState() {
       { id: "skill_figma", name: "Figma", category: "Tools", proficiency: null },
       { id: "skill_visual_studio_2022", name: "Visual Studio 2022", category: "Tools", proficiency: null },
       { id: "skill_packet_tracer", name: "Cisco Packet Tracer", category: "Tools", proficiency: null },
+      { id: "skill_photoshop", name: "Adobe Photoshop", category: "Tools", proficiency: null },
+      { id: "skill_docker", name: "Docker", category: "Tools", proficiency: null },
       { id: "skill_communication", name: "Communication", category: "Soft Skills", proficiency: null },
       { id: "skill_teamwork", name: "Teamwork", category: "Soft Skills", proficiency: null },
       { id: "skill_problem_solving", name: "Problem-Solving", category: "Soft Skills", proficiency: null },
