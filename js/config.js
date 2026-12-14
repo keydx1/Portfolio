@@ -51,7 +51,7 @@ window.CarlPortfolio.createDefaultState = function createDefaultState() {
       intro:
         "I am Carl Ivan U. Alcantara, an aspiring web developer from Oriental Mindoro. I build clean, responsive websites and keep learning how to make them secure and easy to use. I am open to opportunities where I can grow and contribute.",
       background:
-        "My background is in information technology and web development. My programming languages are PHP, C#, HTML & CSS, JavaScript, C++, TypeScript, and Python. I also use these frameworks and libraries: Laravel, React, Bootstrap, and Tailwind CSS. I keep learning databases and cybersecurity fundamentals.",
+        "My background is in Information Technology and web development. I have experience with programming languages such as PHP, C#, HTML, CSS, JavaScript, C++, TypeScript, and Python. I also work with frameworks and libraries such as Laravel, React, Bootstrap, and Tailwind CSS. Additionally, I continue to expand my knowledge of databases and cybersecurity fundamentals.",
       interests:
         "I am interested in web development, UI/UX design, cybersecurity, and computer networking. I enjoy turning ideas into clean interfaces and learning how systems stay secure.",
       goals:
