@@ -46,9 +46,6 @@
         <button type="button" class="btn btn-ghost btn-sm theme-toggle-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
           <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
         </button>
-        <button type="button" class="btn btn-primary btn-sm" id="openStudioBtn" aria-label="Open Portfolio Manager">
-          Manage
-        </button>
         <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
           <span class="nav-toggle-line"></span>
           <span class="nav-toggle-line"></span>
@@ -92,7 +89,6 @@
             <div class="hero-cta-row">
               <a href="#projects" class="btn btn-primary">View My Work</a>
               <a href="#contact" class="btn btn-secondary">Contact Me</a>
-              <button type="button" class="btn btn-ghost cms-only" data-edit-section="profile">Edit Hero Info</button>
             </div>
 
             <div class="hero-metrics" id="heroMetrics">
@@ -139,14 +135,12 @@
               <h2 class="section-title">About Me</h2>
             </div>
           </div>
-          <div class="section-actions cms-only">
-            <button type="button" class="btn btn-secondary btn-sm" data-edit-section="about">Edit About Me</button>
-          </div>
         </div>
 
         <div class="about-layout">
           <div class="about-narrative-col">
             <div class="about-narrative-block">
+              <span class="mono-label">01.0 — INTRODUCTION</span>
               <h3 class="subsection-kicker">Introduction</h3>
               <p class="about-intro-text" id="aboutIntro"></p>
             </div>
@@ -206,9 +200,6 @@
               <h2 class="section-title">Skills</h2>
             </div>
           </div>
-          <div class="section-actions cms-only">
-            <button type="button" class="btn btn-primary btn-sm" id="addSkillBtn">+ Add Skill</button>
-          </div>
         </div>
 
         <div class="filter-bar" id="skillFilterBar" role="tablist" aria-label="Skill category filter">
@@ -235,9 +226,6 @@
               <h2 class="section-title">Certificates</h2>
             </div>
           </div>
-          <div class="section-actions cms-only">
-            <button type="button" class="btn btn-primary btn-sm" id="addCertificateBtn">+ Add Certificate</button>
-          </div>
         </div>
 
         <div id="certificatesContainer" class="certificates-grid" aria-live="polite"></div>
@@ -254,9 +242,6 @@
               <p class="mono-label">CHRONOLOGICAL RECORD</p>
               <h2 class="section-title">Achievements</h2>
             </div>
-          </div>
-          <div class="section-actions cms-only">
-            <button type="button" class="btn btn-primary btn-sm" id="addAchievementBtn">+ Add Achievement</button>
           </div>
         </div>
 
@@ -275,9 +260,6 @@
               <h2 class="section-title">Projects</h2>
             </div>
           </div>
-          <div class="section-actions cms-only">
-            <button type="button" class="btn btn-primary btn-sm" id="addProjectBtn">+ Add Project</button>
-          </div>
         </div>
 
         <div id="projectsContainer" class="projects-showcase" aria-live="polite"></div>
@@ -294,9 +276,6 @@
               <p class="mono-label">DIRECT CORRESPONDENCE</p>
               <h2 class="section-title">Contact</h2>
             </div>
-          </div>
-          <div class="section-actions cms-only">
-            <button type="button" class="btn btn-secondary btn-sm" data-edit-section="contact">Edit Contact Info</button>
           </div>
         </div>
 
@@ -368,43 +347,6 @@
     </div>
   </footer>
 
-  <!-- PORTFOLIO MANAGER DRAWER (STUDIO) -->
-  <div class="drawer-backdrop" id="studioBackdrop" hidden></div>
-  <aside class="studio-drawer" id="studioDrawer" role="dialog" aria-modal="true" aria-labelledby="studioTitle" hidden>
-    <div class="studio-header">
-      <div>
-        <span class="mono-label">CONTENT MANAGEMENT</span>
-        <h2 id="studioTitle">Portfolio Manager</h2>
-      </div>
-      <button type="button" class="icon-close-btn" id="closeStudioBtn" aria-label="Close Portfolio Manager">&times;</button>
-    </div>
-
-    <div class="studio-tabs" role="tablist">
-      <button type="button" class="studio-tab is-active" data-studio-tab="resume">Resume</button>
-      <button type="button" class="studio-tab" data-studio-tab="skills">Skills</button>
-      <button type="button" class="studio-tab" data-studio-tab="projects">Projects</button>
-      <button type="button" class="studio-tab" data-studio-tab="inbox">Messages (<span id="inboxCountBadge">0</span>)</button>
-    </div>
-
-    <div class="studio-body" id="studioBody">
-      <!-- Dynamic tab content rendered by cms.js -->
-    </div>
-  </aside>
-
-  <!-- REUSABLE CRUD MODAL -->
-  <div class="modal-backdrop" id="crudModalBackdrop" hidden>
-    <div class="modal-dialog" id="crudModal" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
-      <div class="modal-header">
-        <div>
-          <span class="mono-label" id="crudModalKicker">MANAGE ITEM</span>
-          <h3 id="crudModalTitle">Modal Title</h3>
-        </div>
-        <button type="button" class="icon-close-btn" id="closeCrudModalBtn" aria-label="Close dialog">&times;</button>
-      </div>
-      <div class="modal-body" id="crudModalBody"></div>
-    </div>
-  </div>
-
   <!-- IMAGE LIGHTBOX PREVIEW MODAL -->
   <div class="modal-backdrop lightbox-backdrop" id="lightboxBackdrop" hidden>
     <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
@@ -419,26 +361,6 @@
         <img id="lightboxImg" alt="Preview image" hidden>
       </div>
       <p class="lightbox-caption" id="lightboxCaption"></p>
-    </div>
-  </div>
-
-  <!-- DELETE CONFIRMATION MODAL -->
-  <div class="modal-backdrop" id="confirmBackdrop" hidden>
-    <div class="modal-dialog modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
-      <div class="modal-header">
-        <div>
-          <span class="mono-label">CONFIRM ACTION</span>
-          <h3 id="confirmTitle">Delete Item</h3>
-        </div>
-        <button type="button" class="icon-close-btn" id="closeConfirmBtn" aria-label="Cancel">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p id="confirmMessage" class="confirm-text"></p>
-        <div class="modal-footer-actions">
-          <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
-          <button type="button" class="btn btn-primary" id="confirmProceedBtn">Delete Permanently</button>
-        </div>
-      </div>
     </div>
   </div>
 

@@ -231,21 +231,12 @@
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
 
-      const confirmBackdrop = document.getElementById("confirmBackdrop");
       const lightboxBackdrop = document.getElementById("lightboxBackdrop");
-      const crudBackdrop = document.getElementById("crudModalBackdrop");
-      const studioDrawer = document.getElementById("studioDrawer");
       const mobileNav = document.getElementById("mobileNav");
       const navToggle = document.getElementById("navToggle");
 
-      if (confirmBackdrop && !confirmBackdrop.hidden) {
-        CMS.closeConfirm(false);
-      } else if (lightboxBackdrop && !lightboxBackdrop.hidden) {
+      if (lightboxBackdrop && !lightboxBackdrop.hidden) {
         CMS.closeLightbox();
-      } else if (crudBackdrop && !crudBackdrop.hidden) {
-        CMS.closeCrudModal();
-      } else if (studioDrawer && !studioDrawer.hidden) {
-        CMS.closeStudioDrawer();
       } else if (mobileNav && !mobileNav.hidden) {
         mobileNav.hidden = true;
         if (navToggle) navToggle.setAttribute("aria-expanded", "false");

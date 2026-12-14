@@ -131,24 +131,8 @@
 
   const PortfolioStore = {
     async load() {
-      try {
-        const idbData = await idbGet(CONFIG.IDB_RECORD_KEY);
-        if (idbData) {
-          return mergeWithDefaults(idbData);
-        }
-      } catch (err) {
-        console.warn("IndexedDB load fallback triggered:", err);
-      }
-
-      try {
-        const raw = window.localStorage.getItem(CONFIG.STORAGE_KEY);
-        if (raw) {
-          return mergeWithDefaults(JSON.parse(raw));
-        }
-      } catch (err) {
-        console.warn("localStorage load failed:", err);
-      }
-
+      // All portfolio content comes from js/config.js. Browser storage is not
+      // used, so the deployed site always matches the code exactly.
       return createDefaultState();
     },
 

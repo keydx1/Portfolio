@@ -206,7 +206,8 @@
       const saved = await Store.save(nextState);
       appRef.setState(saved);
       Render.renderAll(saved, appRef.getActiveSkillCategory());
-      if (!document.getElementById("studioDrawer").hidden) {
+      const studioDrawer = document.getElementById("studioDrawer");
+      if (studioDrawer && !studioDrawer.hidden) {
         renderStudioTabContent();
       }
       if (successMessage) {
@@ -1273,7 +1274,7 @@
       const savedOk = await commitState((draft) => {
         draft.messages = draft.messages || [];
         draft.messages.unshift(payload);
-      }, "Message sent and saved to your Portfolio Inbox.");
+      }, "Message sent.");
 
       if (savedOk) {
         form.reset();

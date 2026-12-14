@@ -41,15 +41,15 @@ window.CarlPortfolio.createDefaultState = function createDefaultState() {
     },
     about: {
       intro:
-        "Add your personal introduction here. Describe your focus, creative philosophy, and what defines your work.",
+        "I am Carl Ivan U. Alcantara, an aspiring web developer from Oriental Mindoro. I build clean, responsive websites and keep learning how to make them secure and easy to use. I am open to opportunities where I can grow and contribute.",
       background:
-        "Share your educational background, training, or career foundation here.",
+        "My background is in information technology and web development. I work with HTML, CSS, JavaScript, PHP, and C#, and I keep learning frameworks, databases, and cybersecurity fundamentals.",
       interests:
-        "List the technical domains, design disciplines, or subjects you are passionate about.",
+        "I am interested in web development, UI/UX design, cybersecurity, and computer networking. I enjoy turning ideas into clean interfaces and learning how systems stay secure.",
       goals:
-        "Outline the milestones and personal growth targets you are actively working toward.",
+        "My goal is to grow into a full-stack developer and earn certifications that support my progress. I want to build projects that solve real problems and are easy for people to use.",
       objectives:
-        "Define the professional roles, collaborations, or impact you aim to achieve."
+        "I aim to join a team where I can build responsive web applications, strengthen my technical and soft skills, and deliver reliable work. I also want to contribute to projects with a clear, positive impact."
     },
     skills: [
       { id: "skill_web_development", name: "Web Development", category: "Technical Skills", proficiency: 50 },

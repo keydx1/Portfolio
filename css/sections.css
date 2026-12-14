@@ -356,6 +356,11 @@
   align-items: start;
 }
 
+.about-narrative-block .mono-label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
 .subsection-kicker {
   font-family: var(--font-serif);
   font-style: italic;
