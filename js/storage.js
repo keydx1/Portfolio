@@ -94,19 +94,32 @@
     }
 
     const mergedProfile = { ...defaults.profile, ...(raw.profile || {}) };
+    if (mergedProfile.name === "Carl Alcantara" || mergedProfile.name === "Carl Ivan Alcantara") {
+      mergedProfile.name = defaults.profile.name;
+    }
+    if (typeof mergedProfile.tagline === "string" && mergedProfile.tagline.includes("Use Edit Mode")) {
+      mergedProfile.tagline = defaults.profile.tagline;
+    }
     if (!mergedProfile.location || mergedProfile.location === "Location not set") {
       mergedProfile.location = defaults.profile.location;
     }
+
 
     return {
       version: defaults.version,
       updatedAt: raw.updatedAt || defaults.updatedAt,
       profile: mergedProfile,
       about: { ...defaults.about, ...(raw.about || {}) },
-      skills: Array.isArray(raw.skills) ? raw.skills : [],
+      // Skills come from code only, so the deployed site always matches
+      // js/config.js and saved copies cannot change the skill list.
+      skills: defaults.skills.slice(),
       certificates: Array.isArray(raw.certificates) ? raw.certificates : [],
       achievements: Array.isArray(raw.achievements) ? raw.achievements : [],
-      projects: Array.isArray(raw.projects) ? raw.projects : [],
+      // Projects come from code only, so the deployed site always matches
+      // js/config.js and saved copies cannot duplicate a project.
+      projects: defaults.projects.slice(),
+      resume:
+        raw.resume && typeof raw.resume === "object" && raw.resume.dataUrl ? raw.resume : defaults.resume,
       contact: {
         ...defaults.contact,
         ...(raw.contact || {}),

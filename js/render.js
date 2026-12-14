@@ -36,14 +36,12 @@
     const heroName = document.getElementById("heroName");
     const heroTagline = document.getElementById("heroTagline");
     const heroAvailability = document.getElementById("heroAvailability");
-    const headerBrandName = document.getElementById("headerBrandName");
     const footerOwnerName = document.getElementById("footerOwnerName");
 
-    if (heroName) heroName.textContent = profile.name || "Carl Alcantara";
+    if (heroName) heroName.textContent = profile.name || "Carl Ivan U. Alcantara";
     if (heroTagline) heroTagline.textContent = profile.tagline || "";
     if (heroAvailability) heroAvailability.textContent = (profile.availability || "Available for Opportunities").toUpperCase();
-    if (headerBrandName) headerBrandName.textContent = profile.name || "Carl Alcantara";
-    if (footerOwnerName) footerOwnerName.textContent = profile.name || "Carl Alcantara";
+    if (footerOwnerName) footerOwnerName.textContent = profile.name || "Carl Ivan U. Alcantara";
 
     const heroImg = document.getElementById("heroProfileImg");
     if (heroImg) heroImg.src = photoSrc;
@@ -288,7 +286,7 @@
             <div>
               ${
                 hasImage
-                  ? `<button type="button" class="project-media-btn" data-lightbox-type="project" data-id="${escapeHTML(proj.id)}" aria-label="Preview ${escapeHTML(proj.title)} image">
+                  ? `<button type="button" class="project-media-btn${/\.svg(\?|#|$)/i.test(proj.image) ? " is-logo" : ""}" data-lightbox-type="project" data-id="${escapeHTML(proj.id)}" aria-label="Preview ${escapeHTML(proj.title)} image">
                       <img src="${proj.image}" alt="${escapeHTML(proj.title)} screenshot">
                       <span class="thumb-overlay-label">Expand View</span>
                     </button>`
@@ -416,153 +414,34 @@
     const container = document.getElementById("resumeSheet");
     if (!container) return;
 
-    const profile = state.profile || {};
-    const about = state.about || {};
-    const contact = state.contact || {};
-    const skills = Array.isArray(state.skills) ? state.skills : [];
-    const certificates = Array.isArray(state.certificates) ? state.certificates : [];
-    const achievements = Array.isArray(state.achievements) ? state.achievements : [];
-    const projects = Array.isArray(state.projects) ? state.projects : [];
-    const socials = Array.isArray(contact.socials) ? contact.socials : [];
-
-    const totalEntries = skills.length + certificates.length + achievements.length + projects.length;
-    const hasIntro = Boolean(String(about.intro || "").trim());
-
-    if (!hasIntro && totalEntries === 0) {
+    const uploaded = state.resume;
+    if (uploaded && uploaded.dataUrl) {
+      const fileName = uploaded.name || "Resume.pdf";
       container.innerHTML = `
-        <div class="empty-state-box">
-          <span class="mono-label">06 / CURRICULUM VITAE</span>
-          <h3>Your resume is not composed yet</h3>
-          <p>This sheet assembles itself from your About Me summary, Skills, Certificates, Achievements, and Projects. Add at least one entry and it builds automatically.</p>
+        <div class="resume-file-card">
+          <div class="resume-file-info">
+            <span class="mono-label">UPLOADED RESUME</span>
+            <p class="resume-file-name">${escapeHTML(fileName)}</p>
+          </div>
+          <div class="resume-file-actions">
+            <a class="btn btn-primary btn-sm" href="${escapeHTML(uploaded.dataUrl)}" target="_blank" rel="noopener noreferrer">Open Resume &nearr;</a>
+            <a class="btn btn-secondary btn-sm" href="${escapeHTML(uploaded.dataUrl)}" download="${escapeHTML(fileName)}">Download</a>
+          </div>
+        </div>
+        <div class="resume-file-frame-wrap">
+          <iframe class="resume-file-frame" src="${escapeHTML(uploaded.dataUrl)}" title="${escapeHTML(fileName)}" loading="lazy"></iframe>
         </div>
       `;
       return;
     }
 
-    const contactLines = [];
-    if (contact.email) {
-      contactLines.push(`<li><a href="mailto:${escapeHTML(contact.email)}">${escapeHTML(contact.email)}</a></li>`);
-    }
-    if (profile.location) {
-      contactLines.push(`<li>${escapeHTML(profile.location)}</li>`);
-    }
-    socials.forEach((s) => {
-      if (s.url) {
-        contactLines.push(`<li><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.label)}</a></li>`);
-      }
-    });
-
-    const headHtml = `
-      <header class="resume-head">
-        <div>
-          <span class="mono-label">CURRICULUM VITAE</span>
-          <h3 class="resume-name">${escapeHTML(profile.name || "Carl Alcantara")}</h3>
-          ${profile.availability ? `<p class="resume-role">${escapeHTML(profile.availability)}</p>` : ""}
-        </div>
-        ${contactLines.length ? `<ul class="resume-contact-list">${contactLines.join("")}</ul>` : ""}
-      </header>
-    `;
-
-    const block = (label, bodyHtml) => `
-      <section class="resume-block">
-        <p class="mono-label resume-block-title">${label}</p>
-        <div class="resume-block-body">${bodyHtml}</div>
-      </section>
-    `;
-
-    const blocks = [];
-
-    if (hasIntro) {
-      blocks.push(block("PROFILE", `<p class="resume-line">${escapeHTML(about.intro)}</p>`));
-    }
-
-    if (skills.length > 0) {
-      const categories = [...new Set(skills.map((s) => s.category).filter(Boolean))];
-      const rows = categories
-        .map((category) => {
-          const names = skills
-            .filter((s) => s.category === category)
-            .map((s) => s.name)
-            .filter(Boolean);
-          if (names.length === 0) return "";
-          return `
-            <div class="resume-skill-row">
-              <p class="resume-skill-cat">${escapeHTML(category)}</p>
-              <p class="resume-skill-names">${names.map((n) => escapeHTML(n)).join(" &middot; ")}</p>
-            </div>
-          `;
-        })
-        .join("");
-      if (rows) blocks.push(block("CORE SKILLS", rows));
-    }
-
-    if (certificates.length > 0) {
-      const rows = [...certificates]
-        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
-        .map(
-          (cert) => `
-            <article class="resume-entry">
-              <div class="resume-entry-head">
-                <h4 class="resume-entry-title">${escapeHTML(cert.title)}</h4>
-                <span class="resume-entry-date">${escapeHTML(formatDateDisplay(cert.date))}</span>
-              </div>
-              ${cert.issuer ? `<p class="resume-entry-sub">${escapeHTML(cert.issuer)}</p>` : ""}
-            </article>
-          `
-        )
-        .join("");
-      blocks.push(block("CERTIFICATIONS", rows));
-    }
-
-    if (achievements.length > 0) {
-      const rows = [...achievements]
-        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
-        .map(
-          (item) => `
-            <article class="resume-entry">
-              <div class="resume-entry-head">
-                <h4 class="resume-entry-title">${escapeHTML(item.title)}</h4>
-                <span class="resume-entry-date">${escapeHTML(formatDateDisplay(item.date))}</span>
-              </div>
-              ${item.description ? `<p class="resume-entry-desc">${escapeHTML(item.description)}</p>` : ""}
-            </article>
-          `
-        )
-        .join("");
-      blocks.push(block("ACHIEVEMENTS", rows));
-    }
-
-    if (projects.length > 0) {
-      const rows = projects
-        .map((proj) => {
-          const techs = Array.isArray(proj.technologies) ? proj.technologies.filter(Boolean) : [];
-          const links = [];
-          if (proj.githubUrl) {
-            links.push(`<a href="${escapeHTML(proj.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>`);
-          }
-          if (proj.demoUrl) {
-            links.push(`<a href="${escapeHTML(proj.demoUrl)}" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>`);
-          }
-          return `
-            <article class="resume-entry">
-              <div class="resume-entry-head">
-                <h4 class="resume-entry-title">${escapeHTML(proj.title)}</h4>
-              </div>
-              ${proj.description ? `<p class="resume-entry-desc">${escapeHTML(proj.description)}</p>` : ""}
-              ${
-                techs.length > 0
-                  ? `<ul class="resume-tag-list">${techs.map((t) => `<li>${escapeHTML(t)}</li>`).join("")}</ul>`
-                  : ""
-              }
-              ${links.length > 0 ? `<div class="resume-links">${links.join("")}</div>` : ""}
-            </article>
-          `;
-        })
-        .join("");
-      blocks.push(block("PROJECTS", rows));
-    }
-
-    container.innerHTML = headHtml + blocks.join("");
+    container.innerHTML = [
+      '<div class="empty-state-box">',
+      '  <span class="mono-label">02 / RESUME</span>',
+      '  <h3>No resume uploaded yet</h3>',
+      '  <p>Upload your resume file in the Portfolio Manager to display it here.</p>',
+      '</div>'
+    ].join("\n");
   }
 
   function renderAll(state, activeSkillCategory = "All") {

@@ -393,7 +393,7 @@
         : "";
 
     openCrudModal({
-      kicker: "02 / SKILLS",
+      kicker: "03 / SKILLS",
       title: existing ? "Edit Skill" : "Add New Skill",
       bodyHTML: `
         <form id="skillForm" class="editorial-form">
@@ -488,7 +488,7 @@
     const existing = existingId ? state.certificates.find((c) => c.id === existingId) : null;
 
     openCrudModal({
-      kicker: "03 / CERTIFICATES",
+      kicker: "04 / CERTIFICATES",
       title: existing ? "Edit Certificate" : "Add Certificate",
       bodyHTML: `
         <form id="certificateForm" class="editorial-form">
@@ -574,7 +574,7 @@
     const existing = existingId ? state.achievements.find((a) => a.id === existingId) : null;
 
     openCrudModal({
-      kicker: "04 / ACHIEVEMENTS",
+      kicker: "05 / ACHIEVEMENTS",
       title: existing ? "Edit Achievement" : "Add Achievement",
       bodyHTML: `
         <form id="achievementForm" class="editorial-form">
@@ -661,7 +661,7 @@
     const techString = existing && Array.isArray(existing.technologies) ? existing.technologies.join(", ") : "";
 
     openCrudModal({
-      kicker: "05 / PROJECTS",
+      kicker: "06 / PROJECTS",
       title: existing ? "Edit Project" : "Add Project",
       bodyHTML: `
         <form id="projectForm" class="editorial-form">
@@ -901,7 +901,7 @@
   function openEditContactModal() {
     const { contact } = appRef.getState();
     openCrudModal({
-      kicker: "06 / CONTACT CHANNELS",
+      kicker: "07 / CONTACT CHANNELS",
       title: "Edit Contact & Social Links",
       bodyHTML: buildContactEditorMarkup(contact),
       onMount(body) {
@@ -913,7 +913,7 @@
   /* ------------------------------------------------------------------------
      PORTFOLIO MANAGER STUDIO DRAWER
      ------------------------------------------------------------------------ */
-  let activeStudioTab = "profile";
+  let activeStudioTab = "resume";
 
   function openStudioDrawer(initialTab = "profile") {
     activeStudioTab = initialTab;
@@ -922,6 +922,7 @@
     if (!backdrop || !drawer) return;
     backdrop.hidden = false;
     drawer.hidden = false;
+    document.body.classList.add("drawer-lock");
     renderStudioTabContent();
   }
 
@@ -930,6 +931,7 @@
     const drawer = document.getElementById("studioDrawer");
     if (backdrop) backdrop.hidden = true;
     if (drawer) drawer.hidden = true;
+    document.body.classList.remove("drawer-lock");
   }
 
   function renderStudioTabContent() {
@@ -942,61 +944,134 @@
 
     const state = appRef.getState();
 
-    if (activeStudioTab === "profile") {
+    if (activeStudioTab === "resume") {
+      const current = state.resume;
+      const hasResume = Boolean(current && current.dataUrl);
+
       body.innerHTML = `
         <div class="studio-section-stack">
           <div class="studio-card">
-            <span class="mono-label">PORTRAIT</span>
-            <h4>Profile Picture</h4>
-            <p>Upload, change, or remove the portrait shown in your Hero section.</p>
-            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" id="studioUploadPhotoBtn">Upload / Change Photo</button>
-              ${state.profile.photo ? `<button type="button" class="btn btn-ghost btn-sm" id="studioRemovePhotoBtn">Remove Photo</button>` : ""}
-            </div>
-          </div>
-
-          <div class="studio-card">
-            <span class="mono-label">00 / HERO</span>
-            <h4>Identity &amp; Tagline</h4>
-            <p><strong>${escapeHTML(state.profile.name)}</strong></p>
+            <span class="mono-label">RESUME FILE</span>
+            <h4>Upload Resume</h4>
+            <p>Upload your resume as a PDF file (max 5 MB). It appears in the Resume section of the portfolio.</p>
+            ${
+              hasResume
+                ? `<p class="studio-file-name">Current file: <strong>${escapeHTML(current.name || "Resume.pdf")}</strong></p>`
+                : `<p class="studio-empty-note">No resume uploaded yet.</p>`
+            }
             <div>
-              <button type="button" class="btn btn-secondary btn-sm" id="studioEditHeroBtn">Edit Hero Details</button>
-            </div>
-          </div>
-
-          <div class="studio-card">
-            <span class="mono-label">01 / ABOUT</span>
-            <h4>Personal Dossier</h4>
-            <p>Update your personal introduction, background, interests, goals, and professional objectives.</p>
-            <div>
-              <button type="button" class="btn btn-secondary btn-sm" id="studioEditAboutBtn">Edit About Me</button>
-            </div>
-          </div>
-
-          <div class="studio-card">
-            <span class="mono-label">QUICK ADD</span>
-            <h4>Portfolio Entries</h4>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-              <button type="button" class="btn btn-ghost btn-xs" data-quick-add="skill">+ Skill</button>
-              <button type="button" class="btn btn-ghost btn-xs" data-quick-add="certificate">+ Certificate</button>
-              <button type="button" class="btn btn-ghost btn-xs" data-quick-add="achievement">+ Achievement</button>
-              <button type="button" class="btn btn-ghost btn-xs" data-quick-add="project">+ Project</button>
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                ${hasResume ? "Replace Resume" : "Choose PDF"}
+                <input type="file" id="studioResumeInput" class="file-input-hidden" accept="application/pdf,.pdf">
+              </label>
             </div>
           </div>
         </div>
       `;
 
-      body.querySelector("#studioUploadPhotoBtn").addEventListener("click", openProfilePhotoModal);
-      const remBtn = body.querySelector("#studioRemovePhotoBtn");
-      if (remBtn) remBtn.addEventListener("click", handleRemoveProfilePhoto);
-      body.querySelector("#studioEditHeroBtn").addEventListener("click", openEditProfileModal);
-      body.querySelector("#studioEditAboutBtn").addEventListener("click", openEditAboutModal);
+      const input = body.querySelector("#studioResumeInput");
+      input.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+
+        const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+        if (!isPdf) {
+          showToast("Please choose a PDF file.", "error", "Invalid File");
+          return;
+        }
+        if (file.size > CONFIG.MAX_IMAGE_SIZE_BYTES) {
+          showToast("Resume must be 5 MB or smaller.", "error", "File Too Large");
+          return;
+        }
+
+        try {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result || ""));
+            reader.onerror = () => reject(new Error("Could not read the selected file."));
+            reader.readAsDataURL(file);
+          });
+
+          await commitState((draft) => {
+            draft.resume = { name: file.name, type: file.type || "application/pdf", dataUrl };
+          }, "Resume uploaded.");
+        } catch (err) {
+          showToast(err.message || "Could not read the selected file.", "error", "Upload Failed");
+        }
+      });
       return;
     }
 
-    if (activeStudioTab === "contact") {
-      body.innerHTML = buildContactEditorMarkup(state.contact);
-      wireContactEditor(body, false);
+    if (activeStudioTab === "skills") {
+      const skills = Array.isArray(state.skills) ? state.skills : [];
+      body.innerHTML = `
+        <div class="studio-section-stack">
+          <div class="studio-card">
+            <span class="mono-label">${skills.length} ENTRIES</span>
+            <h4>Skills</h4>
+            ${
+              skills.length === 0
+                ? `<p class="studio-empty-note">No skills added yet.</p>`
+                : `<ul class="studio-item-list">${skills
+                    .map(
+                      (s) => `
+                        <li class="studio-item-row">
+                          <div class="studio-item-main">
+                            <strong>${escapeHTML(s.name)}</strong>
+                            <span class="mono-label">${escapeHTML(s.category || "")}${
+                              s.proficiency !== null && s.proficiency !== undefined && s.proficiency !== ""
+                                ? ` · ${escapeHTML(String(s.proficiency))}%`
+                                : ""
+                            }</span>
+                          </div>
+                          <div class="studio-item-actions">
+                            <button type="button" class="btn btn-xs btn-ghost" data-edit-item="skill" data-id="${escapeHTML(s.id)}">Edit</button>
+                          </div>
+                        </li>`
+                    )
+                    .join("")}</ul>`
+            }
+            <div style="margin-top:0.75rem;">
+              <button type="button" class="btn btn-primary btn-sm" data-quick-add="skill">+ Add Skill</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (activeStudioTab === "projects") {
+      const projects = Array.isArray(state.projects) ? state.projects : [];
+      body.innerHTML = `
+        <div class="studio-section-stack">
+          <div class="studio-card">
+            <span class="mono-label">${projects.length} ENTRIES</span>
+            <h4>Projects</h4>
+            ${
+              projects.length === 0
+                ? `<p class="studio-empty-note">No projects added yet.</p>`
+                : `<ul class="studio-item-list">${projects
+                    .map(
+                      (p) => `
+                        <li class="studio-item-row">
+                          <div class="studio-item-main">
+                            <strong>${escapeHTML(p.title)}</strong>
+                            <span class="mono-label">${escapeHTML(p.demoUrl || p.githubUrl || "No link")}</span>
+                          </div>
+                          <div class="studio-item-actions">
+                            <button type="button" class="btn btn-xs btn-ghost" data-edit-item="project" data-id="${escapeHTML(p.id)}">Edit</button>
+                          </div>
+                        </li>`
+                    )
+                    .join("")}</ul>`
+            }
+            <div style="margin-top:0.75rem;">
+              <button type="button" class="btn btn-primary btn-sm" data-quick-add="project">+ Add Project</button>
+            </div>
+          </div>
+        </div>
+      `;
       return;
     }
 
@@ -1029,7 +1104,6 @@
               <p style="font-size:0.92rem; white-space:pre-line; margin-top:0.25rem;">${escapeHTML(m.message)}</p>
               <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.5rem;">
                 <a href="mailto:${escapeHTML(m.email)}?subject=${encodeURIComponent("Re: " + m.subject)}" class="btn btn-xs btn-secondary">Reply via Email</a>
-                <button type="button" class="btn btn-xs btn-danger-outline" data-delete-message="${escapeHTML(m.id)}">Delete</button>
               </div>
             </article>
           `
@@ -1214,7 +1288,7 @@
     appRef = appController;
 
     // Studio Drawer triggers
-    document.getElementById("openStudioBtn")?.addEventListener("click", () => openStudioDrawer("profile"));
+    document.getElementById("openStudioBtn")?.addEventListener("click", () => openStudioDrawer("resume"));
     document.getElementById("closeStudioBtn")?.addEventListener("click", closeStudioDrawer);
     document.getElementById("studioBackdrop")?.addEventListener("click", closeStudioDrawer);
 

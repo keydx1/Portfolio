@@ -16,6 +16,8 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -25,11 +27,14 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-page);
   overflow-x: hidden;
+  overflow-wrap: break-word;
+  min-height: 100vh;
 }
 
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 button,
@@ -422,7 +427,7 @@ html.theme-transitioning .site-header {
   max-width: 460px;
 }
 
-/* Preview Mode Hiding */
-body.preview-mode .cms-only {
+/* CMS-only controls are never shown on the public page */
+.cms-only {
   display: none !important;
 }

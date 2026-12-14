@@ -133,19 +133,32 @@
     }
   }
 
-  function setPreviewMode(enabled) {
-    document.body.classList.toggle("preview-mode", enabled);
-    document.body.classList.toggle("cms-active", !enabled);
+  // Keep the full name on one line by shrinking the title until it fits its column.
+  function setupHeroTitleFit() {
+    const title = document.getElementById("heroName");
+    if (!title) return;
 
-    const btn = document.getElementById("togglePreviewBtn");
-    const label = document.getElementById("togglePreviewLabel");
-    if (btn) btn.setAttribute("aria-pressed", String(enabled));
-    if (label) label.textContent = enabled ? "Edit Mode" : "Preview Mode";
+    const fit = () => {
+      const parent = title.parentElement;
+      if (!parent) return;
 
-    try {
-      window.localStorage.setItem(CONFIG.PREVIEW_PREF_KEY, enabled ? "1" : "0");
-    } catch (_) {
-      // Ignore storage errors for UI preference
+      title.style.fontSize = "";
+      const available = parent.clientWidth;
+      let size = parseFloat(window.getComputedStyle(title).fontSize);
+      if (!available || !size) return;
+
+      let guard = 0;
+      while (title.scrollWidth > available && size > 12 && guard < 200) {
+        size -= 1;
+        title.style.fontSize = `${size}px`;
+        guard += 1;
+      }
+    };
+
+    fit();
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fit).catch(() => {});
     }
   }
 
@@ -249,22 +262,8 @@
     currentState = ns.createDefaultState();
     applyTheme(getCurrentTheme());
 
-    try {
-      const pref = window.localStorage.getItem(CONFIG.PREVIEW_PREF_KEY);
-      if (pref === "1") {
-        setPreviewMode(true);
-      }
-    } catch (_) {
-      // Ignore
-    }
-
     document.getElementById("themeToggleBtn")?.addEventListener("click", (e) => {
       toggleThemeWithExpansion(e.currentTarget);
-    });
-
-    document.getElementById("togglePreviewBtn")?.addEventListener("click", () => {
-      const isPreview = document.body.classList.contains("preview-mode");
-      setPreviewMode(!isPreview);
     });
 
     document.getElementById("printResumeBtn")?.addEventListener("click", () => {
@@ -291,6 +290,7 @@
     }
 
     Render.renderAll(currentState, activeSkillCategory);
+    setupHeroTitleFit();
     document.documentElement.dataset.appReady = "1";
   }
 

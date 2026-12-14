@@ -360,3 +360,59 @@
     transform: translateY(0);
   }
 }
+
+/* Studio content lists (Resume, Skills, Projects) */
+.studio-item-list {
+  margin-top: 0.85rem;
+  border-top: var(--border-hairline);
+}
+
+.studio-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: var(--border-hairline);
+}
+
+.studio-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.studio-item-main .mono-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-item-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.studio-empty-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Lock the portfolio page while the Manage drawer is open */
+body.drawer-lock {
+  overflow: hidden;
+}
+
+.studio-drawer {
+  overscroll-behavior: contain;
+}
+
+.studio-file-name {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
