@@ -123,7 +123,8 @@ window.CarlPortfolio.createDefaultState = function createDefaultState() {
       socials: [
         { id: "soc_facebook", label: "Facebook", url: "https://www.facebook.com/share/1KbwyQP8Hi/" },
         { id: "soc_instagram", label: "Instagram", url: "https://www.instagram.com/crl.keyd/" },
-        { id: "soc_github", label: "GitHub", url: "https://github.com/keydx1" }
+        { id: "soc_github", label: "GitHub", url: "https://github.com/keydx1" },
+        { id: "soc_gmail", label: "Gmail", url: "mailto:carlalcantara22sh@gmail.com" }
       ]
     },
     messages: []

@@ -53,9 +53,46 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
   }
 
+  // Accepts only a Gmail address: name@gmail.com or name@googlemail.com.
+  function isGmailAddress(email) {
+    const value = String(email || "").trim().toLowerCase();
+    const match = /^([a-z0-9.]+)@(gmail\.com|googlemail\.com)$/.exec(value);
+    if (!match) return false;
+    const local = match[1];
+    if (local.length < 6 || local.length > 30) return false;
+    if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return false;
+    return true;
+  }
+
+  // Accepts a real-looking full name: two or more words, letters only.
+  const FAKE_NAME_WORDS = [
+    "test", "testing", "tester", "asdf", "asdfasdf", "qwerty", "qwertyuiop",
+    "admin", "administrator", "user", "username", "guest", "anonymous",
+    "name", "firstname", "lastname", "sample", "example", "fake", "none", "na", "n a"
+  ];
+
+  function isRealFullName(name) {
+    const value = String(name || "").trim().replace(/\s+/g, " ");
+    if (value.length < 3 || value.length > 60) return false;
+    if (/\d/.test(value)) return false;
+    if (!/^[A-Za-z\u00C0-\u024F.'\- ]+$/.test(value)) return false;
+    const parts = value.split(" ").filter(Boolean);
+    if (parts.length < 2) return false;
+    const wordOk = /^[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F'\-]*\.?$/;
+    if (!parts.every((part) => wordOk.test(part))) return false;
+    const lower = value.toLowerCase();
+    if (FAKE_NAME_WORDS.some((word) => parts.some((part) => part.toLowerCase() === word))) return false;
+    if (/(.)\1{2,}/.test(lower)) return false; // blocks "aaaa bbbb" style names
+    return true;
+  }
+
   function normalizeSafeUrl(rawUrl) {
     const trimmed = String(rawUrl || "").trim();
     if (!trimmed) return "";
+    if (/^mailto:/i.test(trimmed)) {
+      const address = trimmed.slice(7).trim();
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address) ? `mailto:${address}` : null;
+    }
     const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
     try {
       const parsed = new URL(withProtocol);
@@ -166,6 +203,8 @@
     formatDateDisplay,
     formatBytes,
     isValidEmail,
+    isGmailAddress,
+    isRealFullName,
     normalizeSafeUrl,
     validateImageFile,
     readFileAsDataURL,

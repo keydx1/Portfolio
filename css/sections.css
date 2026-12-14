@@ -979,8 +979,7 @@
 .footer-left {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.7rem;
+  gap: 0.7rem;
 }
 
 .site-footer .brand-logo {
@@ -993,19 +992,6 @@
   color: var(--footer-link);
 }
 
-.footer-mail {
-  font-size: clamp(0.7rem, 2.6vw, 0.78rem);
-  color: var(--footer-link);
-  text-decoration: none;
-  border-bottom: 1px solid var(--footer-border);
-  overflow-wrap: anywhere;
-}
-
-.footer-mail:hover,
-.footer-mail:focus-visible {
-  color: var(--footer-fg);
-  border-bottom-color: var(--footer-fg);
-}
 
 .footer-nav {
   display: flex;

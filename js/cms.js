@@ -10,6 +10,8 @@
     formatBytes,
     formatDateDisplay,
     isValidEmail,
+    isGmailAddress,
+    isRealFullName,
     normalizeSafeUrl,
     readFileAsDataURL,
     showToast
@@ -1284,8 +1286,18 @@
       const messageInput = document.getElementById("contactMessage");
 
       const fields = [
-        { el: nameInput, errId: "errContactName", check: (v) => v.length >= 2, msg: "Please enter your name." },
-        { el: emailInput, errId: "errContactEmail", check: isValidEmail, msg: "Please enter a valid email address." },
+        {
+          el: nameInput,
+          errId: "errContactName",
+          check: isRealFullName,
+          msg: "Please enter your real first and last name. Numbers and made-up names are not accepted."
+        },
+        {
+          el: emailInput,
+          errId: "errContactEmail",
+          check: isGmailAddress,
+          msg: "Please enter a Gmail address, for example name@gmail.com."
+        },
         { el: subjectInput, errId: "errContactSubject", check: (v) => v.length >= 2, msg: "Please enter a subject." },
         { el: messageInput, errId: "errContactMessage", check: (v) => v.length >= 5, msg: "Please write a message (at least 5 characters)." }
       ];
