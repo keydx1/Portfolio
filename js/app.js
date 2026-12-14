@@ -42,75 +42,9 @@
     }
   }
 
-  async function toggleThemeWithExpansion(triggerEl) {
-    if (isThemeAnimating) return;
-    const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
-    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reducedMotion || !triggerEl) {
-      applyTheme(nextTheme);
-      return;
-    }
-
-    const rect = triggerEl.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-
-    // Measure against the full viewport so the circle always covers every
-    // corner, including on tablets and in landscape.
-    const viewWidth = window.innerWidth || document.documentElement.clientWidth;
-    const viewHeight = window.innerHeight || document.documentElement.clientHeight;
-    const endRadius = Math.ceil(
-      Math.hypot(
-        Math.max(x, viewWidth - x),
-        Math.max(y, viewHeight - y)
-      ) + 2
-    );
-
-    // Phones and tablets run for about 2 seconds so the expansion is easy to
-    // follow. Desktops keep a shorter run.
-    const isMobileLayout = window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches;
-    const revealDuration = isMobileLayout ? 2000 : 1200;
-
-    // Phones (Chrome/Android) and iPads/iPhones (Safari 18+) support View
-    // Transitions, so they get the true page reveal, not a flat wipe.
-    if (typeof document.startViewTransition === "function") {
-      isThemeAnimating = true;
-      document.documentElement.classList.add("theme-transitioning");
-      try {
-        const transition = document.startViewTransition(() => {
-          applyTheme(nextTheme);
-        });
-        await transition.ready;
-        const anim = document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`
-            ]
-          },
-          {
-            duration: revealDuration,
-            // An ease-in-out curve spreads the growth over the whole run. A
-            // fast-out curve covers the screen early and then stands still.
-            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-            pseudoElement: "::view-transition-new(root)"
-          }
-        );
-        await anim.finished;
-        await transition.finished;
-      } catch (_) {
-        applyTheme(nextTheme);
-      } finally {
-        document.documentElement.classList.remove("theme-transitioning");
-        isThemeAnimating = false;
-      }
-      return;
-    }
-
-    // GPU transform-composited circular expansion fallback (older browsers)
-    isThemeAnimating = true;
-    document.documentElement.classList.add("theme-transitioning");
+  // The circle grows from the button. This is the shared fallback for browsers
+  // without View Transitions, and for any View Transition that fails.
+  function runLayerExpansion(x, y, endRadius, nextTheme, durationMs) {
     const diameter = Math.ceil(endRadius * 2) + 2;
     const layer = document.createElement("div");
     layer.className = "theme-expansion-layer";
@@ -121,31 +55,118 @@
     layer.style.backgroundColor = nextTheme === "dark" ? "#0c0c0c" : "#ffffff";
     document.body.appendChild(layer);
 
+    // Start at a small but visible size, so the first frame already shows a
+    // tiny circle at the button instead of nothing at all.
     const expandAnim = layer.animate(
       {
         transform: [
-          "translate3d(-50%, -50%, 0) scale3d(0.001, 0.001, 1)",
+          "translate3d(-50%, -50%, 0) scale3d(0.06, 0.06, 1)",
           "translate3d(-50%, -50%, 0) scale3d(1, 1, 1)"
-        ]
+        ],
+        opacity: [0.97, 1]
       },
       {
-        // Expansion plus a short fade, so the total run matches revealDuration.
-        duration: Math.max(revealDuration - 120, 300),
+        duration: Math.max(durationMs - 120, 300),
         easing: "cubic-bezier(0.65, 0, 0.35, 1)",
         fill: "forwards"
       }
     );
 
+    return expandAnim.finished
+      .catch(() => {})
+      .then(() => {
+        applyTheme(nextTheme);
+        const fadeAnim = layer.animate(
+          { opacity: [1, 0] },
+          { duration: 120, easing: "ease-out", fill: "forwards" }
+        );
+        return fadeAnim.finished.catch(() => {});
+      })
+      .then(() => layer.remove());
+  }
+
+  async function toggleThemeWithExpansion(triggerEl) {
+    if (isThemeAnimating) return;
+    const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
+
+    const viewWidth = window.innerWidth || document.documentElement.clientWidth;
+    const viewHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    let x = viewWidth / 2;
+    let y = viewHeight / 2;
+    if (triggerEl && triggerEl.getBoundingClientRect) {
+      const rect = triggerEl.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+
+    // Measure against the full viewport so the circle always covers every
+    // corner, including on tablets and in landscape.
+    let endRadius = Math.ceil(
+      Math.hypot(Math.max(x, viewWidth - x), Math.max(y, viewHeight - y)) + 2
+    );
+    if (!isFinite(endRadius) || endRadius <= 0) {
+      endRadius = Math.ceil(Math.hypot(viewWidth, viewHeight));
+    }
+
+    const isMobileLayout = window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Phones and tablets run for about 2 seconds so the expansion is easy to
+    // follow. Desktops keep a shorter run. With "reduce motion" on, the circle
+    // still shows, but it runs much faster.
+    const revealDuration = reducedMotion ? 700 : isMobileLayout ? 2000 : 1200;
+    const startViewTransition =
+      typeof document.startViewTransition === "function" ? document.startViewTransition.bind(document) : null;
+    const canUseViewTransition = Boolean(startViewTransition) && !reducedMotion;
+
+    isThemeAnimating = true;
+    document.documentElement.classList.add("theme-transitioning");
+
     try {
-      await expandAnim.finished;
-      applyTheme(nextTheme);
-      const fadeAnim = layer.animate(
-        { opacity: [1, 0] },
-        { duration: 120, easing: "ease-out", fill: "forwards" }
-      );
-      await fadeAnim.finished;
+      // Phones (Chrome/Android) and iPads/iPhones (Safari 18+) support View
+      // Transitions, so they get the true page reveal, not a flat wipe.
+      if (canUseViewTransition) {
+        let themeApplied = false;
+        try {
+          const transition = startViewTransition(() => {
+            themeApplied = true;
+            applyTheme(nextTheme);
+          });
+          await transition.ready;
+          const anim = document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`
+              ]
+            },
+            {
+              duration: revealDuration,
+              // An ease-in-out curve spreads the growth over the whole run. A
+              // fast-out curve covers the screen early and then stands still.
+              easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+              pseudoElement: "::view-transition-new(root)"
+            }
+          );
+          await anim.finished;
+          await transition.finished;
+          return;
+        } catch (_) {
+          // A failed View Transition must not skip the animation. If the theme
+          // is already swapped there is nothing left to reveal, so only fall
+          // back when the swap did not happen.
+          if (themeApplied) {
+            if (getCurrentTheme() !== nextTheme) applyTheme(nextTheme);
+            return;
+          }
+        }
+      }
+
+      // GPU transform-composited circular expansion (older browsers, or when
+      // View Transitions are off).
+      await runLayerExpansion(x, y, endRadius, nextTheme, revealDuration);
     } finally {
-      layer.remove();
       document.documentElement.classList.remove("theme-transitioning");
       isThemeAnimating = false;
     }
