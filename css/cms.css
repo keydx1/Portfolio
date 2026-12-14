@@ -401,6 +401,12 @@
   margin-top: 0.5rem;
 }
 
+/* Edit and confirm dialogs must sit above the Manage drawer */
+#crudModalBackdrop,
+#confirmBackdrop {
+  z-index: 1300;
+}
+
 /* Lock the portfolio page while the Manage drawer is open */
 body.drawer-lock {
   overflow: hidden;

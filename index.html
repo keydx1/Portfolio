@@ -200,6 +200,10 @@
               <h2 class="section-title">Skills</h2>
             </div>
           </div>
+
+          <div class="section-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="manageSkillsBtn">Manage Skills</button>
+          </div>
         </div>
 
         <div class="filter-bar" id="skillFilterBar" role="tablist" aria-label="Skill category filter">
@@ -276,6 +280,10 @@
               <p class="mono-label">DIRECT CORRESPONDENCE</p>
               <h2 class="section-title">Contact</h2>
             </div>
+          </div>
+
+          <div class="section-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="manageMessagesBtn">Manage Messages (<span id="inboxCountBadge">0</span>)</button>
           </div>
         </div>
 
@@ -358,6 +366,59 @@
         <img id="lightboxImg" alt="Preview image" hidden>
       </div>
       <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO MANAGER DRAWER -->
+  <div class="drawer-backdrop" id="studioBackdrop" hidden></div>
+  <aside class="studio-drawer" id="studioDrawer" role="dialog" aria-modal="true" aria-labelledby="studioTitle" hidden>
+    <div class="studio-header">
+      <div>
+        <span class="mono-label">MANAGE CONTENT</span>
+        <h2 id="studioTitle">Portfolio Manager</h2>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeStudioBtn" aria-label="Close manager">&times;</button>
+    </div>
+
+    <div class="studio-tabs" role="tablist" aria-label="Manager sections">
+      <button type="button" class="studio-tab" data-studio-tab="skills" role="tab">Skills</button>
+      <button type="button" class="studio-tab" data-studio-tab="projects" role="tab">Projects</button>
+      <button type="button" class="studio-tab" data-studio-tab="inbox" role="tab">Messages</button>
+      <button type="button" class="studio-tab" data-studio-tab="resume" role="tab">Resume</button>
+      <button type="button" class="studio-tab" data-studio-tab="data" role="tab">Data</button>
+    </div>
+
+    <div class="studio-body" id="studioBody"></div>
+  </aside>
+
+  <!-- EDIT / ADD DIALOG -->
+  <div class="modal-backdrop" id="crudModalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label" id="crudModalKicker">MANAGE</span>
+          <h3 id="crudModalTitle">Edit</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeCrudModalBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="crudModalBody"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DIALOG -->
+  <div class="modal-backdrop" id="confirmBackdrop" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirm</h3>
+        <button type="button" class="icon-close-btn" id="closeConfirmBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" id="confirmMessage"></p>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="confirmProceedBtn">Delete</button>
+        </div>
+      </div>
     </div>
   </div>
 

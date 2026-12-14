@@ -1104,6 +1104,7 @@
               </p>
               <p style="font-size:0.92rem; white-space:pre-line; margin-top:0.25rem;">${escapeHTML(m.message)}</p>
               <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.5rem;">
+                <button type="button" class="btn btn-xs btn-danger-outline" data-delete-message="${escapeHTML(m.id)}">Delete</button>
                 <a href="mailto:${escapeHTML(m.email)}?subject=${encodeURIComponent("Re: " + m.subject)}" class="btn btn-xs btn-secondary">Reply via Email</a>
               </div>
             </article>
@@ -1365,6 +1366,8 @@
 
     // Studio Drawer triggers
     document.getElementById("openStudioBtn")?.addEventListener("click", () => openStudioDrawer("resume"));
+    document.getElementById("manageSkillsBtn")?.addEventListener("click", () => openStudioDrawer("skills"));
+    document.getElementById("manageMessagesBtn")?.addEventListener("click", () => openStudioDrawer("inbox"));
     document.getElementById("closeStudioBtn")?.addEventListener("click", closeStudioDrawer);
     document.getElementById("studioBackdrop")?.addEventListener("click", closeStudioDrawer);
 
