@@ -80,7 +80,7 @@
             ]
           },
           {
-            duration: 750,
+            duration: 1500,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             pseudoElement: "::view-transition-new(root)"
           }
@@ -116,7 +116,8 @@
         ]
       },
       {
-        duration: 750,
+        // 1360ms expansion + 140ms fade = 1.5s total on touch/small screens
+        duration: 1360,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "forwards"
       }

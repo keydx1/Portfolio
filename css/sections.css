@@ -966,14 +966,9 @@
   height: 28px;
 }
 
-.footer-name {
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-
 .footer-copy {
   font-size: 0.7rem;
-  color: var(--color-mid-grey);
+  color: var(--footer-link);
 }
 
 .footer-nav {

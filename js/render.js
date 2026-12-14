@@ -36,12 +36,10 @@
     const heroName = document.getElementById("heroName");
     const heroTagline = document.getElementById("heroTagline");
     const heroAvailability = document.getElementById("heroAvailability");
-    const footerOwnerName = document.getElementById("footerOwnerName");
 
     if (heroName) heroName.textContent = profile.name || "Carl Ivan U. Alcantara";
     if (heroTagline) heroTagline.textContent = profile.tagline || "";
     if (heroAvailability) heroAvailability.textContent = (profile.availability || "Available for Opportunities").toUpperCase();
-    if (footerOwnerName) footerOwnerName.textContent = profile.name || "Carl Ivan U. Alcantara";
 
     const heroImg = document.getElementById("heroProfileImg");
     if (heroImg) heroImg.src = photoSrc;

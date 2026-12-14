@@ -365,10 +365,21 @@
   .site-footer .brand-logo {
     width: 24px;
     height: 24px;
+    flex: 0 0 auto;
+  }
+
+  .footer-left {
+    min-width: 0;
+  }
+
+  .footer-socials {
+    flex-shrink: 0;
   }
 
   .footer-copy {
-    display: none;
+    display: block;
+    font-size: 0.62rem;
+    line-height: 1.35;
   }
 
   /* Keep social names available to screen readers, but hide them visually */
