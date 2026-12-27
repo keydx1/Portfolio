@@ -74,7 +74,7 @@
   }
 
   .hero-cta-row {
-    order: -3;
+    order: -5;
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
