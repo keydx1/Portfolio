@@ -66,15 +66,15 @@
     display: contents;
   }
 
-  /* Mobile order: tagline + buttons, then portrait, then name */
+  /* Mobile order: tagline, buttons, metrics, then portrait, then name */
   .hero-tagline {
-    order: -3;
+    order: -4;
     text-align: center;
     margin-inline: auto;
   }
 
   .hero-cta-row {
-    order: -2;
+    order: -3;
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
@@ -86,8 +86,12 @@
     width: 100%;
   }
 
-  .hero-title,
   .hero-metrics {
+    order: -2;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
     order: 0;
   }
 
