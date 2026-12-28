@@ -2,14 +2,34 @@
    RESPONSIVE BREAKPOINTS (Desktop, Laptop, Tablet, Mobile)
    ========================================================================== */
 
+/* Keep the hero name centered at every viewport size (desktop, tablet, mobile) */
+.hero-title {
+  text-align: center;
+}
+
 /* Laptop (<= 1140px) */
 @media (max-width: 1140px) {
   .nav-list {
     gap: 1.15rem;
   }
+}
 
-  .certificates-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Tablet portrait (768px–1100px): keep the desktop layout, only scale the type */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .hero-title {
+    font-size: clamp(2rem, 4.8vw, 3.1rem);
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .metric-cell {
+    padding: 0.85rem 0.65rem;
+  }
+
+  .metric-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
   }
 }
 
@@ -32,8 +52,8 @@
   }
 }
 
-/* Tablet (<= 920px) */
-@media (max-width: 920px) {
+/* Mobile layout (< 768px, portrait only) — landscape phones keep the desktop view */
+@media (max-width: 767px) and (orientation: portrait) {
   :root {
     --gutter: 1.5rem;
   }
@@ -93,6 +113,13 @@
 
   .hero-title {
     order: 0;
+    width: 100%;
+    margin-inline: auto;
+    align-self: center;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
 
   .portrait-frame {
@@ -109,8 +136,8 @@
   }
 
   .hero-title {
-    font-size: clamp(2.6rem, 8.6vw, 4.25rem);
-    line-height: 1;
+    font-size: clamp(1.75rem, 7.2vw, 2.4rem);
+    line-height: 1.05;
   }
 
   .hero-portrait-col {
@@ -146,10 +173,14 @@
   .contact-grid {
     gap: 2.25rem;
   }
+
+  .certificates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-/* Mobile (<= 640px) */
-@media (max-width: 640px) {
+/* Mobile (<= 640px, portrait only) */
+@media (max-width: 640px) and (orientation: portrait) {
   :root {
     --gutter: 1.15rem;
     --header-height: 64px;
@@ -251,8 +282,8 @@
   }
 
   .hero-title {
-    font-size: clamp(2.05rem, 9.2vw, 3.1rem);
-    line-height: 1.03;
+    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+    line-height: 1.05;
     margin-bottom: 1.15rem;
   }
 
@@ -542,8 +573,8 @@
   }
 }
 
-/* Small phones (<= 520px) */
-@media (max-width: 520px) {
+/* Small phones (<= 520px, portrait only) */
+@media (max-width: 520px) and (orientation: portrait) {
   .hero-cta-row {
     flex-direction: column;
     align-items: stretch;
@@ -573,8 +604,8 @@
   }
 }
 
-/* Tiny phones (<= 400px) */
-@media (max-width: 400px) {
+/* Tiny phones (<= 400px, portrait only) */
+@media (max-width: 400px) and (orientation: portrait) {
   :root {
     --gutter: 1rem;
   }
@@ -609,7 +640,7 @@
   }
 
   .hero-title {
-    font-size: clamp(1.9rem, 9.6vw, 2.6rem);
+    font-size: clamp(1.45rem, 7.6vw, 1.9rem);
   }
 
   .metric-cell {
@@ -683,10 +714,82 @@
   }
 }
 
-/* Landscape phones */
-@media (max-width: 920px) and (max-height: 500px) {
+/* Landscape phones — keep the desktop layout, only scale the hero to fit */
+@media (orientation: landscape) and (max-width: 767px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(190px, 0.85fr);
+    gap: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.35rem, 4.6vw, 2.2rem);
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: center;
+  }
+
   .hero-portrait-col {
-    max-width: 300px;
+    max-width: 260px;
+    margin-inline: auto;
+  }
+
+  .hero-tagline {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-cta-row {
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .metric-cell {
+    padding: 0.7rem 0.6rem;
+  }
+
+  .metric-num {
+    font-size: 1.15rem;
+  }
+
+  .metric-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-section {
+    padding-top: 1.25rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero-meta-bar {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .hero-meta-bar .mono-label {
+    font-size: 0.6rem;
+  }
+
+  .certificates-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-layout {
+    grid-template-columns: minmax(200px, 0.85fr) minmax(0, 1.35fr);
+    gap: 1.5rem;
+  }
+
+  .timeline-row {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .project-row {
+    gap: 1.25rem;
+  }
+
+  .contact-grid {
+    gap: 1.75rem;
   }
 }
 
